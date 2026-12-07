@@ -1,0 +1,9 @@
+BODYVERSE – Required Arduino Libraries
+
+1. WiFi – ESP32 built-in library
+2. WebServer – ESP32 built-in library
+3. Wire – Arduino I2C communication library
+4. U8g2 – U8g2 by oliver (OLED display)
+5. Adafruit Unified Sensor – by Adafruit
+6. Adafruit ADXL345 – by Adafruit
+7. MAX30100lib – PulseOximeter library
