@@ -1,44 +1,45 @@
-# SYNERA | AI-Powered Human Digital Twin
+# SYNERA – AI-Powered Human Digital Twin
 
 ### Understand Your Body. Monitor Your Health. Take Control.
 
-SYNERA is an AI-powered health monitoring and wellness platform that combines human digital twin visualization, intelligent health insights, lifestyle tracking, and IoT-based sensor monitoring into a unified system.
+SYNERA is an AI-powered health monitoring and wellness platform that combines Artificial Intelligence, Internet of Things (IoT), interactive 3D visualization, and personalized wellness tracking.
 
-The platform aims to make health information more understandable and accessible by connecting physical health measurements with interactive digital visualization and AI-assisted wellness guidance.
+The platform aims to make health information more accessible through an interactive digital representation of the human body, sensor-based health monitoring, and AI-assisted wellness insights.
 
 ---
 
-## Overview
+## Project Overview
 
-SYNERA brings together software intelligence and hardware-based health monitoring to create an interactive health ecosystem.
+SYNERA integrates software and hardware components into a unified health monitoring ecosystem.
 
-Through a 3D human body model, users can explore different body systems, understand health-related insights, monitor vital parameters, and track lifestyle activities.
+Users can explore a 3D human body model, monitor available health parameters, track lifestyle activities, interact with an AI-powered assistant, and access menstrual cycle tracking.
 
-The project also integrates an ESP32-based monitoring system to collect sensor readings and display health parameters through an OLED display and browser dashboard.
+The hardware component uses an ESP32 microcontroller connected to health-monitoring sensors to collect readings and display them through an OLED display and browser-based dashboard.
 
 ## Key Features
 
 ### 1. Interactive 3D Human Body
 - Interactive 3D human body visualization.
 - Explore different body systems.
-- View health-related information through the digital body interface.
+- Understand health-related information through a digital representation of the body.
 
 ### 2. AI-Powered Health Assistant
-- AI-assisted health-related explanations.
-- Personalized wellness insights based on available user information.
-- Conversational interaction through voice recognition.
+- AI-assisted health explanations.
+- Wellness recommendations based on available information.
+- Voice-based interaction.
+- Conversational health assistance.
 
 ### 3. Health Monitoring Dashboard
 - Heart rate monitoring.
 - Blood oxygen saturation (SpO₂) monitoring.
-- Movement and activity measurements.
-- Visual representation of available health readings.
+- Movement and acceleration measurements.
+- Visual presentation of available health readings.
 
 ### 4. Lifestyle Tracking
 - Sleep tracking.
-- Water intake tracking.
-- Physical activity and workout information.
-- Stress and lifestyle inputs.
+- Water intake monitoring.
+- Workout and physical activity tracking.
+- Stress and lifestyle information.
 
 ### 5. Menstrual Cycle Tracker
 - Period cycle tracking.
@@ -46,61 +47,62 @@ The project also integrates an ESP32-based monitoring system to collect sensor r
 - Cycle-related wellness insights.
 
 ### 6. IoT-Based Hardware Monitoring
-- ESP32 microcontroller integration.
-- MAX30100 pulse oximeter sensor for heart rate and SpO₂ readings.
-- ADXL345 accelerometer for movement measurements.
-- OLED display for local monitoring.
-- Browser-based dashboard for viewing sensor readings.
+- ESP32-based monitoring system.
+- MAX30100 pulse oximeter for heart rate and SpO₂ measurements.
+- ADXL345 accelerometer for movement detection.
+- SH1106 OLED display for sensor readings.
+- Wi-Fi-based browser dashboard.
 
 ### 7. Health Alerts and Recommendations
-- Identify unusual readings based on configured thresholds.
-- Display health monitoring status.
-- Provide general wellness guidance.
-
----
-
-## Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| Frontend | HTML5, CSS3, JavaScript |
-| 3D Visualization | Three.js |
-| Backend | Python, FastAPI |
-| AI Integration | Google Gemini API |
-| Voice Recognition | Speech Recognition |
-| Database / Storage | Project-specific local storage |
-| Hardware | ESP32 |
-| Heart Rate & SpO₂ | MAX30100 |
-| Movement Detection | ADXL345 |
-| Display | SH1106 OLED |
-| Communication | I2C, Wi-Fi, HTTP |
-| Development Tools | VS Code, Arduino IDE |
+- Identification of unusual readings using configured thresholds.
+- Health monitoring status display.
+- General wellness recommendations.
 
 ---
 
 ## System Architecture
 
-SYNERA consists of three major components:
+SYNERA consists of three major layers.
 
-**1. Frontend Layer**
-- Interactive user interface.
-- 3D human body visualization.
-- Health monitoring dashboard.
-- Lifestyle and period tracking.
-- AI assistant interface.
+**Frontend Layer**
+- HTML5
+- CSS3
+- JavaScript
+- Three.js for 3D visualization
+- Interactive health dashboard
 
-**2. Backend Layer**
-- Python-based application logic.
-- Health data processing.
-- AI integration.
-- Communication between frontend and backend.
+**Backend Layer**
+- Python
+- FastAPI
+- AI integration
+- Health data processing
 
-**3. Hardware Layer**
-- ESP32 as the main microcontroller.
-- MAX30100 for pulse and oxygen saturation measurements.
-- ADXL345 for movement and acceleration measurements.
-- OLED for displaying sensor information.
-- Wi-Fi-based browser dashboard.
+**Hardware Layer**
+- ESP32 microcontroller
+- MAX30100 sensor
+- ADXL345 accelerometer
+- SH1106 OLED display
+- Wi-Fi communication
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| 3D Visualization | Three.js |
+| Backend | Python, FastAPI |
+| AI Integration | Google Gemini API |
+| Voice Recognition | Speech Recognition |
+| Microcontroller | ESP32 |
+| Heart Rate & SpO₂ | MAX30100 |
+| Accelerometer | ADXL345 |
+| OLED Display | SH1106 |
+| Communication | I2C, Wi-Fi, HTTP |
+| Hardware Development | Arduino IDE |
+| Code Editor | Visual Studio Code |
+| Circuit Simulation | Velxio |
 
 ---
 
@@ -110,14 +112,14 @@ SYNERA consists of three major components:
 |---|---|
 | ESP32 | Main microcontroller |
 | MAX30100 | Heart rate and SpO₂ monitoring |
-| ADXL345 | Motion and acceleration detection |
+| ADXL345 | Movement and acceleration detection |
 | SH1106 OLED | Display sensor readings |
 | Connecting wires | Hardware connections |
-| Power supply | Powering the monitoring circuit |
+| Power supply | Powering the circuit |
 
 ---
 
-## Project Structure
+## Repository Structure
 
 ```text
 SYNERA/
@@ -140,7 +142,8 @@ SYNERA/
 │   ├── Synera.ino
 │   └── libraries.txt
 │
-├── data/
+├── simulater/
+│   └── Velxio simulator resources
 │
 ├── .gitignore
 └── README.md
@@ -159,15 +162,13 @@ cd SYNERA
 
 ### 2. Backend Setup
 
-Install Python dependencies required by the backend.
+Install the required Python dependencies according to the backend imports.
 
 ```bash
 pip install fastapi uvicorn
 ```
 
-Install any additional dependencies imported by the backend source files.
-
-Start the backend using:
+Start the backend:
 
 ```bash
 uvicorn backend.main:app --reload
@@ -175,15 +176,13 @@ uvicorn backend.main:app --reload
 
 ### 3. Frontend Setup
 
-Open the project in VS Code.
-
-Start a local development server:
+Run a local development server:
 
 ```bash
 python -m http.server 5500 --directory web
 ```
 
-Open:
+Open the application:
 
 ```text
 http://localhost:5500
@@ -200,32 +199,33 @@ http://localhost:5500
 7. Select the appropriate ESP32 board and COM port.
 8. Upload the code to the ESP32.
 9. Open the Serial Monitor to obtain the ESP32 IP address.
-10. Open the displayed IP address in a browser connected to the same Wi-Fi network.
+10. Access the browser dashboard using that IP address on the same Wi-Fi network.
 
 ---
 
 ## Future Enhancements
 
 - Advanced real-time health monitoring.
-- Improved AI-driven health recommendations.
+- Improved AI-driven wellness recommendations.
 - Integration with additional wearable devices.
-- Enhanced human digital twin visualization.
-- Improved health alert mechanisms.
+- Enhanced 3D human body visualization.
+- More advanced health alerts.
 - Secure cloud-based health data management.
 
 ---
 
 ## Security and Privacy
 
-- API credentials and Wi-Fi passwords must be stored locally.
-- Sensitive configuration files must not be committed to GitHub.
-- Personal health information should be handled securely.
+- API keys must be stored in local environment files.
+- Wi-Fi credentials must not be published.
+- Sensitive encryption keys and personal health data must remain private.
+- Never commit `.env` or other confidential configuration files to GitHub.
 
 ---
 
 ## Important Disclaimer
 
-SYNERA is an educational and technology demonstration project. Sensor readings, simulated measurements, AI-generated explanations, and wellness scores are not a substitute for professional medical advice, diagnosis, or treatment.
+SYNERA is an educational and technology demonstration project. Sensor readings, simulated measurements, AI-generated explanations, and wellness scores are not clinically validated and must not be used as a substitute for professional medical advice, diagnosis, or treatment.
 
 The platform is not intended for emergency medical use.
 
@@ -233,9 +233,16 @@ The platform is not intended for emergency medical use.
 
 ## Project Information
 
-**Project Name:** SYNERA  
-**Category:** Artificial Intelligence | Healthcare Technology | Internet of Things  
-**Hardware Platform:** ESP32  
+**Project Name:** SYNERA
+
+**Category:** Artificial Intelligence | Healthcare Technology | Internet of Things
+
+**Hardware Platform:** ESP32
+
 **Repository:** https://github.com/Dishaisanil/SYNERA
 
-**Built with the vision of bringing AI, IoT, and human digital twin technology together for smarter health monitoring.**
+**Vision:** Bringing Artificial Intelligence, IoT, and Human Digital Twin technology together to create a smarter and more accessible health monitoring experience.
+
+---
+
+*Built with innovation, technology, and a vision for smarter healthcare.*
