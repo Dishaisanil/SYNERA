@@ -1,0 +1,59 @@
+/* reference-theme.css
+   Colours sampled pixel-by-pixel from the KINFOLK mockup.
+   Load AFTER style.css so these values win. */
+:root {
+  --blue: #96aec6;      /* wall / page */
+  --blue-2: #8ea6bf;
+  --navy: #101c2b;      /* headings + body text */
+  --navy-2: #2b3d50;    /* footer slate */
+  --burgundy: #420411;  /* buttons, accent words, links */
+  --burgundy-2: #5a0b1d;
+  --sand: #94847f;      /* arch */
+}
+
+body {
+  background: linear-gradient(180deg, #849cb6 0%, #8ea6bf 32%, #96aec6 62%, #9ab1ca 100%);
+  color: var(--navy);
+}
+
+/* hero wall: soft window shadows, as in the mockup */
+.hero::before {
+  background:
+    linear-gradient(115deg, transparent 26%, rgba(40,62,92,.12) 26%, rgba(40,62,92,.12) 35%, transparent 35%,
+                    transparent 43%, rgba(40,62,92,.08) 43%, rgba(40,62,92,.08) 48%, transparent 48%);
+}
+.arch-bg { background: linear-gradient(180deg, #94847f, #86776f); }
+.shelf   { background: linear-gradient(180deg, #9a9ea3, #686d73); }
+
+.btn { background: #420411; }
+.btn:hover { background: #5a0b1d; }
+.btn.teal { background: #2b3d50; }
+.nav a.active, .link { color: #420411; border-color: #420411; }
+.pill-badge { background: rgba(255,255,255,.28); }
+.pill-badge b, .card label b { color: #420411; }
+
+/* category arches: slate gradient with white labels */
+.arch {
+  background: linear-gradient(180deg, #5b738a 0%, #47586b 100%);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+}
+.arch .lbl { background: rgba(255,255,255,.14); color: #fff; }
+.arch.sel { outline-color: #420411; }
+
+/* glass feature panel + light product-style cards */
+.glass { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); }
+.card.glass { background: #96adc6; border-radius: 22px; }
+.chain li::before { background: #420411; }
+.chain li:not(:last-child)::after { background: rgba(66,4,17,.35); }
+.doc a { color: #420411; }
+
+/* "Stay Inspired" band: beige, slate, burgundy */
+.ask {
+  background: linear-gradient(100deg, #7b6762 0%, #364759 34%, #364759 62%, #2c0a0c 100%);
+}
+.pill { background: #b6bdc8; }
+.pill button { background: #420411; }
+.bubble.user { background: #420411; }
+
+footer { background: #2b3d50; }

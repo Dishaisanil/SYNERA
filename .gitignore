@@ -1,0 +1,6 @@
+.env
+
+data/.profile.key
+data/profile.enc
+__pycache__/
+*.pyc

@@ -1,0 +1,19 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start SYNERA Backend",
+            "type": "shell",
+            "command": "python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload",
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "Start SYNERA Web Server",
+            "type": "shell",
+            "command": "python -m http.server 5500 --directory web",
+            "isBackground": true,
+            "problemMatcher": []
+        }
+    ]
+}

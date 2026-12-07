@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SYNERA | BodyTwin</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<header class="nav">
+    <div class="logo">
+        <span class="logo-icon">✦</span>
+        SYNERA
+        <small>BODYTWIN</small>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#systems">Body Systems</a>
+        <a id="navPersonal" href="#personalized" hidden>Personal Health</a>
+        <a href="#daily">Daily Log</a>
+        <a href="#chat">AI Assistant</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="profileBtn" class="profile-chip" type="button" title="Profile &amp; Privacy Settings">
+            <span id="profileBadgeIcon">◎</span>
+            <span id="profileBadgeLabel">Select Profile</span>
+        </button>
+        <div class="pill-badge">
+            <span class="live-dot"></span>
+            LIVE MONITORING
+        </div>
+    </div>
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <p class="eyebrow">YOUR PERSONAL DIGITAL HEALTH TWIN</p>
+
+            <h1>
+                Understand your body.
+                <span>Improve your health.</span>
+            </h1>
+
+            <p class="hero-description">
+                A digital representation of your body that transforms
+                health readings and daily habits into meaningful insights
+                and personalized recommendations.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#systems" class="primary-btn">
+                    Explore Body Systems →
+                </a>
+
+                <a href="#daily" class="secondary-btn">
+                    Update Daily Log
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>06</strong>
+                    <span>Body Systems</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Monitoring Concept</span>
+                </div>
+
+                <div>
+                    <strong>AI</strong>
+                    <span>Health Insights</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="viewer-heading">
+                <span>3D BODY VISUALIZATION</span>
+                <span class="live-dot"></span>
+            </div>
+
+            <div id="viewer">
+
+                <div class="arch-bg"></div>
+
+                <div class="shelf"></div>
+
+                <div id="loading" class="viewer-loading">
+                    INITIALIZING BODY TWIN...
+                </div>
+
+                <div id="organTooltip" class="organ-tooltip" hidden></div>
+
+            </div>
+
+            <div class="viewer-controls">
+
+                <button id="rotL" type="button" title="Rotate Left">↶</button>
+
+                <button id="pick" type="button">
+                    INTERACT WITH BODY
+                </button>
+
+                <button id="rotR" type="button" title="Rotate Right">↷</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OVERALL WELLNESS -->
+
+    <section class="health-summary">
+
+        <div>
+            <p class="eyebrow">YOUR HEALTH OVERVIEW</p>
+            <h2>Overall Wellness</h2>
+            <p class="muted">
+                An estimated wellness score based on your available data.
+            </p>
+        </div>
+
+        <div class="overall-result">
+
+            <div class="overall-number">
+                <span id="overallScore">--</span>
+                <small>/100</small>
+            </div>
+
+            <div>
+                <strong id="overallStatus">Calculating...</strong>
+                <p class="muted">Overall wellness score</p>
+            </div>
+
+            <span id="navScore" class="score-badge">--</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ALERTS -->
+
+    <section class="alerts-section">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">HEALTH NOTIFICATIONS &amp; REMINDERS</p>
+                <h2>Health Alerts &amp; Reminders</h2>
+            </div>
+
+            <span id="alertCount" class="alert-count">0 Alerts</span>
+        </div>
+
+        <div id="remindersList" class="reminders-list"></div>
+
+        <div id="alertsList" class="alerts-list">
+            <div class="empty-alert">
+                No alerts available yet.
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- PERSONALIZED HEALTH DASHBOARD -->
+
+    <section class="personalized-section" id="personalized">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow" id="personalEyebrow">ADAPTIVE HEALTH PROFILE</p>
+                <h2 id="personalTitle">Personalized Health Overview</h2>
+                <p class="muted" id="personalSubtitle">
+                    Tailored insights, visual trends, and reminders based on your profile and logged data.
+                </p>
+            </div>
+            <button id="editProfileInlineBtn" class="secondary-btn" type="button">
+                Edit Profile &amp; Privacy
+            </button>
+        </div>
+
+        <div class="stats-overview-grid">
+            <div class="card glass">
+                <div class="card-head-row">
+                    <div>
+                        <p class="eyebrow">PERSONALIZED INSIGHTS</p>
+                        <h3>Guidance &amp; Context</h3>
+                    </div>
+                    <span class="privacy-pill" title="Personal health data is encrypted at rest">🔒 Protected</span>
+                </div>
+                <ul id="personalInsightsList" class="insights-list">
+                    <li>Complete your profile or add health logs to see tailored insights.</li>
+                </ul>
+            </div>
+
+            <div class="card glass">
+                <p class="eyebrow">SYSTEM STATISTICS</p>
+                <h3>Body System Scores</h3>
+                <div id="systemsChart" class="svg-chart-wrap" aria-label="Body system score chart"></div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FEMALE MENSTRUAL HEALTH SECTION -->
+
+    <section class="female-section" id="femaleSection" hidden>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">FEMALE HEALTH MONITORING</p>
+                <h2>Menstrual Cycle &amp; Wellness Tracker</h2>
+                <p class="muted">
+                    Track cycle dates, symptoms, and patterns. Estimated dates are clearly marked and do not replace clinical advice.
+                </p>
+            </div>
+        </div>
+
+        <div class="cycle-kpi-grid">
+            <div class="kpi-card glass">
+                <span class="kpi-label">Last Logged / LMP</span>
+                <strong id="fLmpValue">Not set</strong>
+                <small class="kpi-tag actual">Actual / Baseline</small>
+            </div>
+            <div class="kpi-card glass">
+                <span class="kpi-label">Predicted Next Period</span>
+                <strong id="fNextPeriodValue">--</strong>
+                <small id="fCountdownBadge" class="kpi-tag estimated">Estimated</small>
+            </div>
+            <div class="kpi-card glass">
+                <span class="kpi-label">Cycle Pattern</span>
+                <strong id="fRegularityValue">Incomplete data</strong>
+                <small id="fAvgCycleText" class="kpi-tag neutral">Add 2+ cycles for trend</small>
+            </div>
+            <div class="kpi-card glass" id="fFertileCard">
+                <span class="kpi-label">Fertile Window &amp; Ovulation</span>
+                <strong id="fFertileValue">--</strong>
+                <small id="fOvulationText" class="kpi-tag estimated">Optional Estimate</small>
+            </div>
+        </div>
+
+        <div class="female-main-grid">
+
+            <!-- PERIOD CALENDAR -->
+            <div class="card glass">
+                <div class="calendar-header">
+                    <div>
+                        <p class="eyebrow">CYCLE CALENDAR</p>
+                        <h3 id="calMonthLabel">Month</h3>
+                    </div>
+                    <div class="cal-nav">
+                        <button id="calPrev" type="button" aria-label="Previous month">‹</button>
+                        <button id="calNext" type="button" aria-label="Next month">›</button>
+                    </div>
+                </div>
+
+                <div class="cal-legend">
+                    <span><i class="dot actual"></i> Actual Logged</span>
+                    <span><i class="dot estimated"></i> Estimated Period</span>
+                    <span id="calFertileLegend"><i class="dot fertile"></i> Est. Fertile / Ovulation</span>
+                    <span><i class="dot symptom"></i> Symptom Logged</span>
+                </div>
+
+                <div class="cal-weekdays">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="cycleCalendar" class="cal-days"></div>
+            </div>
+
+            <!-- CYCLE SETTINGS & LOGGING -->
+            <div class="card glass">
+                <p class="eyebrow">CYCLE PROFILE &amp; REMINDERS</p>
+                <h3>Menstrual Settings</h3>
+
+                <form id="femaleSettingsForm" class="form-grid">
+                    <label>
+                        <span>Last Menstrual Period (LMP)</span>
+                        <input type="date" id="fLmpInput">
+                    </label>
+                    <label>
+                        <span>Average Cycle Length (days)</span>
+                        <input type="number" id="fCycleLenInput" min="18" max="60" value="28">
+                    </label>
+                    <label>
+                        <span>Average Period Duration (days)</span>
+                        <input type="number" id="fDurationInput" min="1" max="15" value="5">
+                    </label>
+                    <label>
+                        <span>Remind Before Period (days)</span>
+                        <input type="number" id="fReminderDaysInput" min="0" max="14" value="3">
+                    </label>
+                    <label class="checkbox-row full-span">
+                        <input type="checkbox" id="fFertileToggle" checked>
+                        <span>Show optional fertile window &amp; ovulation estimates</span>
+                    </label>
+                    <button type="submit" class="primary-btn full-span">Save Cycle Settings</button>
+                </form>
+
+                <hr class="divider">
+
+                <p class="eyebrow">LOG ACTUAL PERIOD</p>
+                <form id="logPeriodForm" class="form-grid">
+                    <label>
+                        <span>Start Date</span>
+                        <input type="date" id="pStartDate" required>
+                    </label>
+                    <label>
+                        <span>Duration (days)</span>
+                        <input type="number" id="pDuration" min="1" max="15" value="5">
+                    </label>
+                    <label>
+                        <span>Flow Intensity</span>
+                        <select id="pFlow">
+                            <option value="light">Light</option>
+                            <option value="moderate" selected>Moderate</option>
+                            <option value="heavy">Heavy</option>
+                            <option value="unusually_heavy">Unusually Heavy (Warning Sign)</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Notes (optional)</span>
+                        <input type="text" id="pNote" maxlength="200" placeholder="Any changes noticed">
+                    </label>
+                    <button type="submit" class="secondary-btn full-span">Log Actual Period</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="female-main-grid secondary-row">
+
+            <!-- SYMPTOM TRACKER -->
+            <div class="card glass">
+                <p class="eyebrow">SYMPTOM &amp; WARNING TRACKER</p>
+                <h3>Record Daily Symptoms</h3>
+
+                <form id="symptomForm" class="symptom-form">
+                    <div class="form-grid">
+                        <label>
+                            <span>Date</span>
+                            <input type="date" id="sDate" required>
+                        </label>
+                        <label>
+                            <span>Bleeding / Spotting</span>
+                            <select id="sFlow">
+                                <option value="none" selected>None</option>
+                                <option value="light">Light</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="heavy">Heavy</option>
+                                <option value="unusually_heavy">Unusually Heavy</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="symptom-chips" id="symptomCheckboxes">
+                        <label class="chip-check"><input type="checkbox" value="cramps"><span>Cramps</span></label>
+                        <label class="chip-check"><input type="checkbox" value="headaches"><span>Headaches</span></label>
+                        <label class="chip-check"><input type="checkbox" value="mood_changes"><span>Mood changes</span></label>
+                        <label class="chip-check"><input type="checkbox" value="fatigue"><span>Fatigue</span></label>
+                        <label class="chip-check warn"><input type="checkbox" value="irregular_bleeding"><span>Irregular bleeding</span></label>
+                        <label class="chip-check warn"><input type="checkbox" value="heavy_bleeding"><span>Heavy bleeding</span></label>
+                        <label class="chip-check warn"><input type="checkbox" value="severe_pain"><span>Severe pain</span></label>
+                        <label class="chip-check danger"><input type="checkbox" value="fainting"><span>Fainting / dizziness</span></label>
+                    </div>
+
+                    <label class="full-span">
+                        <span>Additional Notes</span>
+                        <input type="text" id="sNote" maxlength="250" placeholder="Optional details (severity, triggers, etc.)">
+                    </label>
+
+                    <button type="submit" class="primary-btn">Save Symptoms</button>
+                </form>
+
+                <div class="recent-logs-wrap">
+                    <h4>Recent Period &amp; Symptom Logs</h4>
+                    <div id="cycleHistoryList" class="history-list"></div>
+                </div>
+            </div>
+
+            <!-- CYCLE VARIATION & SYMPTOM CHARTS -->
+            <div class="card glass">
+                <p class="eyebrow">CYCLE VARIATION &amp; TRENDS</p>
+                <h3>Cycle Length Over Time</h3>
+                <div id="cycleVariationChart" class="svg-chart-wrap"></div>
+                <p id="cycleRegularityDetail" class="muted chart-caption"></p>
+
+                <hr class="divider">
+
+                <p class="eyebrow">SYMPTOM FREQUENCY (PAST 35 DAYS)</p>
+                <div id="symptomChart" class="svg-chart-wrap"></div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MALE / GENERAL HEALTH MONITORING SECTION -->
+
+    <section class="male-section" id="maleSection" hidden>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow" id="maleSectionEyebrow">MALE HEALTH MONITORING</p>
+                <h2 id="maleSectionTitle">Cardiovascular, Activity &amp; Body Metrics</h2>
+                <p class="muted">
+                    Track blood pressure, heart rate, sleep, physical activity, weight, and BMI in one place.
+                </p>
+            </div>
+        </div>
+
+        <div class="cycle-kpi-grid">
+            <div class="kpi-card glass">
+                <span class="kpi-label">Heart Rate</span>
+                <strong id="mHrValue">-- BPM</strong>
+                <small class="kpi-tag neutral">Live / Simulated Sensor</small>
+            </div>
+            <div class="kpi-card glass">
+                <span class="kpi-label">Blood Pressure</span>
+                <strong id="mBpValue">Not logged</strong>
+                <small id="mBpStatus" class="kpi-tag neutral">Manual / Cuff Entry</small>
+            </div>
+            <div class="kpi-card glass">
+                <span class="kpi-label">Estimated BMI</span>
+                <strong id="mBmiValue">--</strong>
+                <small id="mBmiContext" class="kpi-tag neutral">Enter height &amp; weight</small>
+            </div>
+            <div class="kpi-card glass">
+                <span class="kpi-label">Activity &amp; Sleep</span>
+                <strong id="mActivityValue">--</strong>
+                <small id="mGoalStatus" class="kpi-tag neutral">Daily progress</small>
+            </div>
+        </div>
+
+        <div class="female-main-grid">
+            <div class="card glass">
+                <p class="eyebrow">UPDATE METRICS</p>
+                <h3>Body &amp; Cardiovascular Readings</h3>
+
+                <form id="maleMetricsForm" class="form-grid">
+                    <label>
+                        <span>Height (cm)</span>
+                        <input type="number" id="mHeightInput" min="80" max="260" step="0.5" placeholder="e.g. 176">
+                    </label>
+                    <label>
+                        <span>Weight (kg)</span>
+                        <input type="number" id="mWeightInput" min="20" max="350" step="0.1" placeholder="e.g. 74">
+                    </label>
+                    <label>
+                        <span>Systolic BP (mmHg)</span>
+                        <input type="number" id="mSysInput" min="60" max="260" placeholder="e.g. 120">
+                    </label>
+                    <label>
+                        <span>Diastolic BP (mmHg)</span>
+                        <input type="number" id="mDiaInput" min="30" max="180" placeholder="e.g. 80">
+                    </label>
+                    <label>
+                        <span>Daily Step Goal</span>
+                        <input type="number" id="mStepGoalInput" min="1000" max="50000" step="500" value="8000">
+                    </label>
+                    <label>
+                        <span>Sleep Goal (hrs)</span>
+                        <input type="number" id="mSleepGoalInput" min="4" max="14" step="0.5" value="7.5">
+                    </label>
+                    <button type="submit" class="primary-btn full-span">Save Health Metrics</button>
+                </form>
+            </div>
+
+            <div class="card glass">
+                <p class="eyebrow">VISUAL STATISTICS</p>
+                <h3>Activity, Sleep &amp; Weight Trends</h3>
+                <div id="maleProgressChart" class="svg-chart-wrap"></div>
+                <hr class="divider">
+                <div id="maleTrendChart" class="svg-chart-wrap"></div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- BODY SYSTEMS -->
+
+    <section class="systems-section" id="systems">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">EXPLORE YOUR DIGITAL BODY</p>
+                <h2>Body Systems</h2>
+                <p class="muted">
+                    Select a system to explore its wellness score and insights.
+                </p>
+            </div>
+        </div>
+
+        <div class="cats" id="catGrid">
+
+            <!-- System cards are generated by app.js -->
+
+        </div>
+
+    </section>
+
+
+    <!-- SELECTED BODY SYSTEM INSIGHT -->
+
+    <section class="featured">
+
+        <div class="feature-panel glass">
+
+            <div class="feature-art">
+
+                <div id="orb">
+                    <span id="partIcon">♡</span>
+                </div>
+
+                <div class="feature-score">
+                    <span id="score">--</span>
+                    <small>/100</small>
+                </div>
+
+                <div id="status" class="status-text">
+                    Select a body system
+                </div>
+
+            </div>
+
+            <div class="feature-copy">
+
+                <p class="eyebrow">PERSONALIZED BODY INSIGHT</p>
+
+                <h2 id="partName">Your Body Systems</h2>
+
+                <p class="muted">
+                    Understand the factors influencing your selected system.
+                </p>
+
+                <ul id="causes" class="causes">
+                    <li>Select a body system to view its insights.</li>
+                </ul>
+
+                <div class="feature-actions">
+
+                    <button id="askBtn" class="primary-btn" type="button">
+                        Ask AI About This System
+                    </button>
+
+                    <button id="docBtn" class="secondary-btn" type="button">
+                        Find Nearby Doctors
+                    </button>
+
+                </div>
+
+                <div id="doctors" class="doctors-list"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DAILY HEALTH LOG -->
+
+    <section class="daily-section" id="daily">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR DAILY HEALTH HABITS</p>
+                <h2>Daily Health Log</h2>
+                <p class="muted">
+                    Update your lifestyle information to refresh your digital twin.
+                </p>
+            </div>
+        </div>
+
+        <div class="daily-grid">
+
+            <div class="card glass">
+
+                <h3>Daily Lifestyle</h3>
+
+                <div class="slider-item">
+                    <label for="sleep">Sleep Duration</label>
+                    <span id="v_sleep">7 hrs</span>
+                    <input type="range" id="sleep" min="0" max="12" value="7">
+                </div>
+
+                <div class="slider-item">
+                    <label for="water">Water Intake</label>
+                    <span id="v_water">2.5 L</span>
+                    <input type="range" id="water" min="0" max="5" step="0.5" value="2.5">
+                </div>
+
+                <div class="slider-item">
+                    <label for="sitting">Sitting Duration</label>
+                    <span id="v_sitting">4 hrs</span>
+                    <input type="range" id="sitting" min="0" max="14" value="4">
+                </div>
+
+                <div class="slider-item">
+                    <label for="stress">Stress Level</label>
+                    <span id="v_stress">3 / 10</span>
+                    <input type="range" id="stress" min="0" max="10" value="3">
+                </div>
+
+                <div class="slider-item">
+                    <label for="workout">Workout Duration</label>
+                    <span id="v_workout">3 hrs</span>
+                    <input type="range" id="workout" min="0" max="12" value="3">
+                </div>
+
+                <div class="slider-item">
+                    <label for="protein">Protein Intake</label>
+                    <span id="v_protein">80 g</span>
+                    <input type="range" id="protein" min="0" max="150" value="80">
+                </div>
+
+            </div>
+
+
+            <!-- LIVE VITALS -->
+
+            <div class="card glass vitals">
+
+                <div class="vitals-heading">
+                    <div>
+                        <p class="eyebrow">SENSOR DASHBOARD</p>
+                        <h3>Live Vitals</h3>
+                    </div>
+
+                    <span id="sensorStatus" class="sensor-status">
+                        Connecting...
+                    </span>
+                </div>
+
+                <div class="vital-item">
+                    <div class="vital-icon">♥</div>
+                    <div>
+                        <span>Heart Rate</span>
+                        <strong id="hr">--</strong>
+                        <small>BPM</small>
+                    </div>
+                </div>
+
+                <div class="vital-item">
+                    <div class="vital-icon">◉</div>
+                    <div>
+                        <span>Blood Oxygen</span>
+                        <strong id="spo2">--</strong>
+                        <small>% SpO₂</small>
+                    </div>
+                </div>
+
+                <div class="vital-item">
+                    <div class="vital-icon">⌁</div>
+                    <div>
+                        <span>Daily Steps</span>
+                        <strong id="steps">--</strong>
+                        <small>Steps</small>
+                    </div>
+                </div>
+
+                <p class="sensor-note">
+                    Sensor readings are displayed from the connected
+                    backend. Availability depends on hardware connection.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI CHATBOT -->
+
+    <section class="chat-section" id="chat">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL HEALTH ASSISTANT</p>
+                <h2>Ask Your Digital Twin</h2>
+                <p class="muted">
+                    Ask questions about your health readings and daily habits.
+                </p>
+            </div>
+        </div>
+
+        <div class="chat-box glass">
+
+            <div class="chat-header">
+                <div class="chat-avatar">✦</div>
+
+                <div>
+                    <strong>SYNERA AI Assistant</strong>
+                    <span><i class="live-dot"></i> Ready to assist</span>
+                </div>
+            </div>
+
+            <div id="messages" class="messages">
+
+                <div class="bubble bot">
+                    Hello! I'm your SYNERA health assistant.
+                    Ask me about your body systems, readings or lifestyle.
+                </div>
+
+            </div>
+
+            <div class="pill">
+
+                <input
+                    id="msg"
+                    type="text"
+                    maxlength="2000"
+                    placeholder="Ask your digital twin..."
+                    aria-label="Ask your digital twin"
+                >
+
+                <button
+                    id="voiceBtn"
+                    type="button"
+                    aria-label="Start voice recognition"
+                    title="Speak"
+                >🎙️</button>
+
+                <button
+                    id="send"
+                    type="button"
+                    aria-label="Send message"
+                >➤</button>
+
+            </div>
+
+            <p class="chat-note">
+                AI-generated suggestions are for general informational
+                purposes and are not a substitute for medical advice.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+    <div class="logo">
+        <span class="logo-icon">✦</span>
+        SYNERA
+        <small>BODYTWIN</small>
+    </div>
+
+    <p>
+        Connecting technology with personal wellness.
+    </p>
+
+    <span>© 2026 SYNERA. Hackathon Prototype.</span>
+
+</footer>
+
+
+<!-- ONBOARDING MODAL -->
+
+<div id="onboardingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="onboardHeading">
+    <div class="modal-card glass">
+        <p class="eyebrow">WELCOME TO SYNERA BODYTWIN</p>
+        <h2 id="onboardHeading">Personalize Your Health Dashboard</h2>
+        <p class="muted">
+            Select your profile so SYNERA can tailor monitoring tools, cycle tracking, and insights to your needs. You can change or delete your data at any time.
+        </p>
+
+        <div class="gender-cards" id="onboardGenderGroup">
+            <button type="button" class="gender-option" data-gender="female">
+                <span class="g-icon">♀</span>
+                <strong>Female</strong>
+                <small>Includes menstrual cycle, calendar, symptom tracking &amp; tailored insights</small>
+            </button>
+            <button type="button" class="gender-option" data-gender="male">
+                <span class="g-icon">♂</span>
+                <strong>Male</strong>
+                <small>Includes cardiovascular, blood pressure, BMI &amp; activity tracking</small>
+            </button>
+            <button type="button" class="gender-option" data-gender="prefer_not_to_say">
+                <span class="g-icon">◎</span>
+                <strong>Prefer not to say</strong>
+                <small>Balanced general wellness &amp; vitals monitoring without assumptions</small>
+            </button>
+        </div>
+
+        <div class="form-grid onboard-extra">
+            <label>
+                <span>Display Name (optional)</span>
+                <input type="text" id="onboardName" maxlength="60" placeholder="Your first name">
+            </label>
+            <label>
+                <span>Age (optional)</span>
+                <input type="number" id="onboardAge" min="10" max="120" placeholder="e.g. 26">
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button id="onboardSaveBtn" type="button" class="primary-btn" disabled>Continue to Dashboard →</button>
+        </div>
+        <p class="privacy-note">🔒 Personal and menstrual entries are stored encrypted locally and never shared without your action.</p>
+    </div>
+</div>
+
+
+<!-- EDIT PROFILE & PRIVACY MODAL -->
+
+<div id="profileModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+    <div class="modal-card glass">
+        <div class="modal-head">
+            <div>
+                <p class="eyebrow">PROFILE &amp; PRIVACY CONTROLS</p>
+                <h2 id="profileHeading">Health Profile Settings</h2>
+            </div>
+            <button id="closeProfileModal" type="button" class="icon-close" aria-label="Close">✕</button>
+        </div>
+
+        <form id="profileSettingsForm" class="form-grid">
+            <label class="full-span">
+                <span>Profile Mode</span>
+                <select id="editGender">
+                    <option value="female">Female (Menstrual Cycle + General Health)</option>
+                    <option value="male">Male (Cardiovascular, BMI &amp; Activity Focus)</option>
+                    <option value="prefer_not_to_say">Prefer not to say (General Wellness)</option>
+                </select>
+            </label>
+            <label>
+                <span>Display Name</span>
+                <input type="text" id="editName" maxlength="60" placeholder="Optional">
+            </label>
+            <label>
+                <span>Age</span>
+                <input type="number" id="editAge" min="10" max="120" placeholder="Optional">
+            </label>
+            <div class="modal-actions full-span">
+                <button type="submit" class="primary-btn">Save Profile Changes</button>
+                <button id="clearDataBtn" type="button" class="danger-btn">Delete All Stored Health Data</button>
+            </div>
+        </form>
+        <p class="privacy-note">🔒 Encrypted storage active. SYNERA provides informational estimates only and does not diagnose medical conditions.</p>
+    </div>
+</div>
+
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
