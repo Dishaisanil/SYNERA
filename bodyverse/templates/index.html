@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BODYVERSE | Your Digital Twin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="main-header">
+    <div>
+        <h1>BODYVERSE</h1>
+        <p>Your Life. Your Body. Your Digital Twin.</p>
+    </div>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        DIGITAL TWIN ACTIVE
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- INTRODUCTION -->
+    <section class="welcome-section">
+        <h2>Welcome to Your Digital Twin</h2>
+        <p>
+            Explore how everyday lifestyle patterns connect with
+            six physiological body systems through an interactive digital model.
+        </p>
+    </section>
+
+    <!-- DIGITAL TWIN SCORE -->
+    <section class="score-section">
+        <div class="score-card">
+            <p>BODYVERSE TWIN INDEX</p>
+            <h2 id="healthScore">--</h2>
+            <span>Demo index based on entered lifestyle information</span>
+        </div>
+
+        <div class="insight-card">
+            <h3>Lifestyle Insights</h3>
+            <ul id="insightList">
+                <li>Enter your lifestyle information to begin.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- BODY SYSTEMS -->
+    <section class="systems-section">
+        <h2>Explore Your Six Body Systems</h2>
+        <p>Select a system to inspect its current digital twin status.</p>
+
+        <div class="systems-grid">
+
+            <button type="button" class="system-card" id="node-muscular"
+                    onclick="selectSystem('muscular')">
+                <div class="system-card-top">
+                    <span class="system-icon">💪</span>
+                    <small class="system-level-label" id="status-muscular">--</small>
+                </div>
+                <h3>Muscular</h3>
+                <p>Movement and muscle activity</p>
+            </button>
+
+            <button type="button" class="system-card" id="node-cardiovascular"
+                    onclick="selectSystem('cardiovascular')">
+                <div class="system-card-top">
+                    <span class="system-icon">❤️</span>
+                    <small class="system-level-label" id="status-cardiovascular">--</small>
+                </div>
+                <h3>Cardiovascular</h3>
+                <p>Heart and circulation</p>
+            </button>
+
+            <button type="button" class="system-card" id="node-respiratory"
+                    onclick="selectSystem('respiratory')">
+                <div class="system-card-top">
+                    <span class="system-icon">🫁</span>
+                    <small class="system-level-label" id="status-respiratory">--</small>
+                </div>
+                <h3>Respiratory</h3>
+                <p>Breathing and oxygen exchange</p>
+            </button>
+
+            <button type="button" class="system-card" id="node-digestive"
+                    onclick="selectSystem('digestive')">
+                <div class="system-card-top">
+                    <span class="system-icon">🍃</span>
+                    <small class="system-level-label" id="status-digestive">--</small>
+                </div>
+                <h3>Digestive</h3>
+                <p>Digestion and nutrition</p>
+            </button>
+
+            <button type="button" class="system-card" id="node-skeletal"
+                    onclick="selectSystem('skeletal')">
+                <div class="system-card-top">
+                    <span class="system-icon">🦴</span>
+                    <small class="system-level-label" id="status-skeletal">--</small>
+                </div>
+                <h3>Skeletal</h3>
+                <p>Structure and support</p>
+            </button>
+
+            <button type="button" class="system-card" id="node-nervous"
+                    onclick="selectSystem('nervous')">
+                <div class="system-card-top">
+                    <span class="system-icon">🧠</span>
+                    <small class="system-level-label" id="status-nervous">--</small>
+                </div>
+                <h3>Nervous</h3>
+                <p>Brain and nervous activity</p>
+            </button>
+
+        </div>
+
+        <div class="system-details">
+            <div class="system-details-header">
+                <h3 id="sysTitle">Select a Body System</h3>
+                <span id="sysStatus" class="sys-status-badge" hidden>Optimal</span>
+            </div>
+            <p id="sysNote">
+                Your selected system information will appear here.
+            </p>
+        </div>
+    </section>
+
+    <!-- LIFESTYLE INPUTS -->
+    <section class="lifestyle-section">
+        <h2>Your Lifestyle Inputs</h2>
+        <p>
+            Adjust the values to explore how lifestyle inputs
+            affect the demo digital twin.
+        </p>
+
+        <div class="input-card">
+
+            <div class="slider-group">
+                <label for="sleep">
+                    Sleep Duration:
+                    <strong id="sleepVal">5</strong> hours
+                </label>
+
+                <input type="range" id="sleep"
+                       min="0" max="12" step="0.5" value="5">
+            </div>
+
+            <div class="slider-group">
+                <label for="water">
+                    Water Intake:
+                    <strong id="waterVal">1.2</strong> litres
+                </label>
+
+                <input type="range" id="water"
+                       min="0" max="5" step="0.1" value="1.2">
+            </div>
+
+            <div class="slider-group">
+                <label for="steps">
+                    Daily Steps:
+                    <strong id="stepsVal">3500</strong>
+                </label>
+
+                <input type="range" id="steps"
+                       min="0" max="15000" step="500" value="3500">
+            </div>
+
+            <div class="select-grid">
+                <div class="select-group">
+                    <label for="stress">Stress Level</label>
+
+                    <select id="stress">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High" selected>High</option>
+                    </select>
+                </div>
+
+                <div class="select-group">
+                    <label for="nutrition">Nutrition Pattern</label>
+
+                    <select id="nutrition">
+                        <option value="Balanced">Balanced</option>
+                        <option value="Average">Average</option>
+                        <option value="Poor" selected>Poor</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="button" class="primary-btn" id="updateTwinBtn" onclick="updateTwin()">
+                Update Digital Twin
+            </button>
+
+        </div>
+    </section>
+
+    <!-- WHAT IF & IR HARDWARE ROW -->
+    <div class="two-col-grid">
+        <!-- WHAT IF SIMULATION -->
+        <section class="simulation-section">
+            <h2>What-If Simulation</h2>
+
+            <p>
+                Compare your current lifestyle inputs against a balanced
+                reference scenario (8h sleep, 2.5L water, 9,000 steps, low stress, balanced nutrition).
+            </p>
+
+            <button type="button" class="primary-btn" id="runWhatIfBtn" onclick="runWhatIf()">
+                Run Simulation
+            </button>
+
+            <div id="simResult" class="simulation-result">
+                Your simulation result will appear here.
+            </div>
+        </section>
+
+        <!-- IR HARDWARE -->
+        <section class="hardware-section">
+            <h2>Hardware Integration</h2>
+
+            <div class="hardware-card">
+                <h3>IR Sensor Activity Monitor</h3>
+
+                <p>
+                    ESP32 / Arduino UNO IR sensor activity demonstrates
+                    proximity or movement detection. It does not measure health.
+                </p>
+
+                <div class="hardware-info">
+                    <p>IR Activity Count:
+                        <strong id="irCount">0</strong>
+                    </p>
+
+                    <p>Connection:
+                        <strong id="hwStatus">Waiting for hardware</strong>
+                    </p>
+
+                    <p id="irNote">
+                        Waiting for sensor activity.
+                    </p>
+                </div>
+
+                <button type="button" class="secondary-btn"
+                        id="simHardwareBtn"
+                        onclick="simulateHardwarePing()">
+                    Test Simulated IR Activity
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- IMAGE SCANNER -->
+    <section class="vision-section" id="visionScanner">
+
+        <h2>BODYVERSE Vision Scanner</h2>
+
+        <p>
+            Use your camera or upload a JPEG, PNG, or WEBP image (max 5 MB)
+            to check face visibility, lighting balance, brightness, and clarity.
+        </p>
+
+        <div class="scanner-card">
+
+            <div class="camera-area" id="cameraDropZone">
+
+                <video id="camVideo"
+                       autoplay
+                       playsinline
+                       muted
+                       hidden>
+                </video>
+
+                <canvas id="camCanvas" hidden></canvas>
+
+                <img id="imagePreview"
+                     alt="Selected image preview"
+                     hidden>
+
+                <div id="previewPlaceholder">
+                    Camera preview or uploaded image will appear here. You can also drag &amp; drop an image.
+                </div>
+
+            </div>
+
+            <div class="scanner-buttons">
+
+                <button type="button" class="primary-btn"
+                        id="startCameraBtn">
+                    Start Camera
+                </button>
+
+                <button type="button" class="primary-btn"
+                        id="captureBtn"
+                        disabled>
+                    Capture &amp; Scan
+                </button>
+
+                <button type="button" class="secondary-btn"
+                        id="resumeLiveBtn"
+                        hidden>
+                    Back to Live Preview
+                </button>
+
+                <button type="button" class="secondary-btn"
+                        id="stopCameraBtn"
+                        disabled>
+                    Stop Camera
+                </button>
+
+                <label class="upload-btn" for="photoUpload" tabindex="0">
+                    Upload Image
+                </label>
+
+                <input type="file"
+                       id="photoUpload"
+                       accept="image/jpeg,image/png,image/webp"
+                       class="sr-only-file">
+
+                <button type="button" class="secondary-btn"
+                        id="uploadScanBtn"
+                        disabled>
+                    Scan Uploaded Image
+                </button>
+
+            </div>
+
+            <p id="visionMessage" role="status">
+                Ready to scan.
+            </p>
+
+            <!-- SCAN RESULTS -->
+            <div id="visionResult" class="vision-result" hidden>
+
+                <h3>Image Scan Results</h3>
+
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span>Scan Status</span>
+                        <strong id="resultStatus">Waiting</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Face Detection</span>
+                        <strong id="faceCount">--</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Lighting Quality</span>
+                        <strong id="lightingResult">--</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Image Clarity</span>
+                        <strong id="clarityResult">--</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Brightness</span>
+                        <strong id="brightnessResult">--</strong>
+                    </div>
+
+                    <div class="result-item">
+                        <span>Overall Image Quality</span>
+                        <strong id="overallResult">--</strong>
+                    </div>
+                </div>
+
+                <div class="tips-box">
+                    <h4>Suggestions to Improve Image Quality</h4>
+                    <ul id="visionTips"></ul>
+                </div>
+
+                <p id="visionDisclaimer" class="disclaimer">
+                    Educational image-quality demonstration only. This scanner checks
+                    image quality and face visibility and does not diagnose medical or skin conditions.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>BODYVERSE &copy; 2026 | Your Life. Your Body. Your Digital Twin.</p>
+    <p>
+        Educational demonstration only. Digital Twin scores, simulations,
+        and vision quality checks are not medical measurements.
+    </p>
+</footer>
+
+<!-- JavaScript files -->
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vision.js') }}" defer></script>
+
+</body>
+</html>

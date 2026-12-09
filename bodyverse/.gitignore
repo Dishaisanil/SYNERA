@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+dataset_features_cache.npz
+bodyverse.db
+certs/
